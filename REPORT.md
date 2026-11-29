@@ -269,6 +269,4 @@ For Part A, OpenAI ChatGPT helped generate the code of function recurse in the a
 For Part C, OpenAI ChatGPT was used to explain the assignment requirements
 and algorithm concepts, help develop and debug and review the codes. 
 
-For Part D, OpenAI Codex provided an initial Prolog implementation,
-explained the predicates, helped diagnose arithmetic and recursion issues,
-verified the submitted version, and drafted the Part D report.
+For Part D, I only used ChatGPT for a further explanation of the question and do the check after finishing. I did not use ai tools while implementing the prolog predicates. ChatGPT also helped me to form the Part D report.
