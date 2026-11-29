@@ -264,6 +264,7 @@ size 0 through 5, covering minimum flip counts, solution replay, legal moves,
 inverse flips, and gap counts including the plate.
 
 ## Use of AI tools
+For Part A, OpenAI ChatGPT helped generate the code of function recurse in the algorithms/informed.py.
 
 For Part C, OpenAI ChatGPT was used to explain the assignment requirements
 and algorithm concepts, help develop and debug and review the codes. 
