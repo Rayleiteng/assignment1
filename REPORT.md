@@ -6,9 +6,11 @@
 
 | Name | Student ID | Main contributions |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+|Teng LEI|999019730|Finished the Part D|
+|Taoyang ZUO|999020290|Finished the part C|
+|Ziyi GU|999019607|Finished the code of part A|
+|Boyi ZHANG|999020225|Finished the part B|
+|Hansheng XIAO|999020076|Finished the report of part A|
 
 ## Part A: search algorithms
 
@@ -106,13 +108,13 @@ large stack: 7 3 11 12 1 5 4 13 9 14 2 8 6 10
 
 ### Proofs
 
-Here `` is a pancake stack, `s'` is the stack after one flip, and `G(s) = gap_heuristic(s)`.
+Here `s` is a pancake stack, `s'` is the stack after one flip, and `G(s) = gap_heuristic(s)`.
 
 **B2. Gap heuristic (unit cost).** `G(s)` counts gaps between adjacent pancakes, including the plate `n + 1`. A prefix flip preserves all internal gaps; only the pair at the flip boundary can change. Thus `|G(s) - G(s')| <= 1` and `G(goal) = 0`. Therefore `G(s) <= 1 + G(s')` (consistency), and reaching the goal needs at least `G(s)` flips (admissibility).
 
-**B3. Our heuristic (unit cost).** Let `T(s) = 3` if 1 is on top but `` is not the goal, and 0 otherwise. The code returns `max(G(s), T(s))`. If 1 starts on top, two flips that put it back on top must have the same length and undo each other. Solving a non-goal stack therefore requires at least three flips, so `T` and their maximum are admissible.
+**B3. Our heuristic (unit cost).** Let `T(s) = 3` if 1 is on top but `s` is not the goal, and 0 otherwise. The code returns `max(G(s), T(s))`. If 1 starts on top, two flips that put it back on top must have the same length and undo each other. Solving a non-goal stack therefore requires at least three flips, so `T` and their maximum are admissible.
 
-The maximum is also consistent. Only the case `T(s) = 3 > G(s)` needs checking. After one flip, 1 is no longer on top. The successor cannot have zero gaps. If it had exactly one, it would be `(k, k-1, ..., 1, k+1, ..., n)`: the sole gap follows 1, and all other adjacent sizes are consecutive. Reversing its first `k` pancakes would make `` the goal, a contradiction. Hence `G(s') >= 2`, giving `3 <= 1 + G(s') = 1 + my_heuristic(s')`. All other transitions follow the consistency of `G`.
+The maximum is also consistent. Only the case `T(s) = 3 > G(s)` needs checking. After one flip, 1 is no longer on top. The successor cannot have zero gaps. If it had exactly one, it would be `(k, k-1, ..., 1, k+1, ..., n)`: the sole gap follows 1, and all other adjacent sizes are consecutive. Reversing its first `k` pancakes would make `s` the goal, a contradiction. Hence `G(s') >= 2`, giving `3 <= 1 + G(s') = 1 + my_heuristic(s')`. All other transitions follow the consistency of `G`.
 
 **B4. Flip-cost heuristic.** When `flip k` costs `k`, `G` is still admissible: each flip removes at most one gap and costs at least 2. Our heuristic is `H(s) = 2G(s) + (n - 2)` if the bottom pancake is not `n`, and `H(s) = 2G(s)` otherwise (zero for an empty stack). Removing `G(s)` gaps needs at least `G(s)` flips, costing at least `2G(s)`. A gap at the plate also requires a full-stack flip costing `n`, which adds `n - 2` to that bound. Hence `H` is admissible and `H(s) >= G(s)`.
 
