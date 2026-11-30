@@ -267,7 +267,10 @@ inverse flips, and gap counts including the plate.
 
 ## Use of AI tools
 For Part A, OpenAI ChatGPT helped generate the code of function recurse in the algorithms/informed.py.
-For Part B, ChatGPT helped was used to explain the assignment requirements and algorithm concepts, and helped draft and polish the wording of the Part B report, including the proofs and discussion of experimental results.
+
+For Part B, ChatGPT helped was used to explain the assignment requirements and algorithm concepts, 
+and helped draft and polish the wording of the Part B report, including the proofs and discussion of experimental results.
+
 For Part C, OpenAI ChatGPT was used to explain the assignment requirements
 and algorithm concepts, help develop and debug and review the codes. 
 
